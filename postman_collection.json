@@ -1,0 +1,199 @@
+{
+  "info": {
+    "name": "WhatsApp E-commerce RAG API",
+    "description": "API collection for testing WhatsApp RAG assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Generate Embeddings",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/admin/generate-embeddings",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["admin", "generate-embeddings"]
+            },
+            "description": "Generate vector embeddings for all products without embeddings"
+          }
+        },
+        {
+          "name": "Get All Products",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/admin/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["admin", "products"]
+            }
+          }
+        },
+        {
+          "name": "Get Product by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/admin/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["admin", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "Add Product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Laptop\",\n  \"brand\": \"TestBrand\",\n  \"processor\": \"Intel Core i5\",\n  \"ramGb\": 8,\n  \"storageGb\": 256,\n  \"storageType\": \"SSD\",\n  \"gpu\": \"Intel Iris Xe\",\n  \"screenSize\": 14.0,\n  \"price\": 799.99,\n  \"description\": \"Test laptop for demonstration\",\n  \"inStock\": true,\n  \"rating\": 4.0\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/admin/products",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["admin", "products"]
+            }
+          }
+        },
+        {
+          "name": "Update Product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Updated Laptop\",\n  \"brand\": \"UpdatedBrand\",\n  \"processor\": \"Intel Core i7\",\n  \"ramGb\": 16,\n  \"storageGb\": 512,\n  \"storageType\": \"SSD\",\n  \"gpu\": \"NVIDIA RTX 3050\",\n  \"screenSize\": 15.6,\n  \"price\": 1299.99,\n  \"description\": \"Updated laptop\",\n  \"inStock\": true,\n  \"rating\": 4.5\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/admin/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["admin", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "Delete Product",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/admin/products/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["admin", "products", "1"]
+            }
+          }
+        },
+        {
+          "name": "Admin Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/admin/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["admin", "health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "WhatsApp",
+      "item": [
+        {
+          "name": "WhatsApp Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/webhook/health",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["webhook", "health"]
+            }
+          }
+        },
+        {
+          "name": "Test Send Message",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/webhook/test-send?phoneNumber=1234567890&message=Test message",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["webhook", "test-send"],
+              "query": [
+                {
+                  "key": "phoneNumber",
+                  "value": "1234567890",
+                  "description": "Phone number with country code (without +)"
+                },
+                {
+                  "key": "message",
+                  "value": "Test message"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Simulate WhatsApp Webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"event\": \"message\",\n  \"session\": \"default\",\n  \"payload\": {\n    \"id\": \"test-message-id\",\n    \"timestamp\": 1234567890,\n    \"from\": \"1234567890@c.us\",\n    \"body\": \"I need a gaming laptop under $1500\",\n    \"type\": \"chat\",\n    \"fromMe\": false\n  }\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/webhook/whatsapp",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["webhook", "whatsapp"]
+            },
+            "description": "Simulate receiving a WhatsApp message (for testing without actual WhatsApp)"
+          }
+        }
+      ]
+    }
+  ]
+}
